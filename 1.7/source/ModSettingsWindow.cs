@@ -10,7 +10,7 @@ using Declutter_Main_Buttons_Bar.Compat;
 
 namespace Declutter_Main_Buttons_Bar
 {
-    public static class ModSettingsWindow
+    public static partial class ModSettingsWindow
     {
         private enum SettingsTab
         {
@@ -19,7 +19,8 @@ namespace Declutter_Main_Buttons_Bar
             Menus,
             HudAndWidgets,
             Gizmos,
-            Advanced
+            Advanced,
+            Presets
         }
 
         private const float ForceShowListHeight = 220f;
@@ -123,6 +124,14 @@ namespace Declutter_Main_Buttons_Bar
                     "DMMB.SettingsTabAdvanced".Translate(),
                     () => selectedTab = SettingsTab.Advanced,
                     () => selectedTab == SettingsTab.Advanced),
+                new TabRecord(
+                    "DMMB.SettingsTabPresets".Translate(),
+                    () =>
+                    {
+                        selectedTab = SettingsTab.Presets;
+                        OnPresetsTabOpened();
+                    },
+                    () => selectedTab == SettingsTab.Presets),
             };
         }
 
@@ -147,6 +156,9 @@ namespace Declutter_Main_Buttons_Bar
                     break;
                 case SettingsTab.Advanced:
                     DrawAdvancedTab(rect);
+                    break;
+                case SettingsTab.Presets:
+                    DrawPresetsTab(rect);
                     break;
             }
         }

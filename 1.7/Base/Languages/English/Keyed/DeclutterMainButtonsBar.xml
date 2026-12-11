@@ -149,4 +149,49 @@
   <DMMB.SettingsAutoLoadFernyModConfigs>Use Ferny's Mod Configs preset when installed</DMMB.SettingsAutoLoadFernyModConfigs>
   <DMMB.SettingsAutoLoadFernyModConfigsDesc>When Ferny's Mod Configs is active, Declutter UI reloads Ferny's latest preset at startup and ignores local Declutter UI changes while this is enabled. Disable it, restart, then customize Declutter UI manually.</DMMB.SettingsAutoLoadFernyModConfigsDesc>
   <DMMB.SettingsFernyPresetStatus>Ferny's preset applied: {0} v{1}</DMMB.SettingsFernyPresetStatus>
+  <DMMB.SettingsTabPresets>Presets</DMMB.SettingsTabPresets>
+  <DMMB.PresetIntro>Save and load every Declutter UI setting as a named preset. Presets are stored outside the Config folder, so resetting RimWorld's config does not delete them.</DMMB.PresetIntro>
+  <DMMB.PresetDefaultName>My preset</DMMB.PresetDefaultName>
+  <DMMB.PresetCurrentSettingsName>Current settings</DMMB.PresetCurrentSettingsName>
+  <DMMB.PresetImportedName>Imported preset</DMMB.PresetImportedName>
+  <DMMB.PresetFernyWarning>Ferny's Mod Configs will overwrite your settings on next launch. Disable auto-load on the Main Bar tab to keep presets.</DMMB.PresetFernyWarning>
+  <DMMB.PresetRestartNotice>Restart RimWorld to apply the changed advanced patch toggles.</DMMB.PresetRestartNotice>
+  <DMMB.PresetSaveNewLabel>Save current settings as a preset:</DMMB.PresetSaveNewLabel>
+  <DMMB.PresetSaveNewButton>Save as new preset</DMMB.PresetSaveNewButton>
+  <DMMB.PresetImportClipboard>Import from clipboard</DMMB.PresetImportClipboard>
+  <DMMB.PresetCopyCurrentToClipboard>Copy current to clipboard</DMMB.PresetCopyCurrentToClipboard>
+  <DMMB.PresetOpenFolder>Open presets folder</DMMB.PresetOpenFolder>
+  <DMMB.PresetRefresh>Refresh</DMMB.PresetRefresh>
+  <DMMB.PresetEmpty>No presets yet. Save your current settings above.</DMMB.PresetEmpty>
+  <DMMB.PresetRowMeta>Saved {0} · Declutter UI {1} · {2} hidden · {3} widgets</DMMB.PresetRowMeta>
+  <DMMB.PresetScreenWidthHint>Saved at {0} px wide; free-size layouts are rescaled only when they overflow.</DMMB.PresetScreenWidthHint>
+  <DMMB.PresetLoadButton>Load</DMMB.PresetLoadButton>
+  <DMMB.PresetDeleteButton>Delete</DMMB.PresetDeleteButton>
+  <DMMB.PresetOverwriteAction>Overwrite with current settings</DMMB.PresetOverwriteAction>
+  <DMMB.PresetRenameAction>Rename</DMMB.PresetRenameAction>
+  <DMMB.PresetCopyToClipboard>Copy to clipboard</DMMB.PresetCopyToClipboard>
+  <DMMB.PresetDeleteAction>Delete</DMMB.PresetDeleteAction>
+  <DMMB.PresetRenameTitle>Rename preset</DMMB.PresetRenameTitle>
+  <DMMB.PresetImportTitle>Import preset</DMMB.PresetImportTitle>
+  <DMMB.PresetLoadConfirm>Load '{0}'? This replaces ALL current Declutter UI settings (this cannot be undone - save your current settings as a preset first).</DMMB.PresetLoadConfirm>
+  <DMMB.PresetLoadConfirmUnknown>{0} button(s) referenced by this preset are not installed and will be skipped.</DMMB.PresetLoadConfirmUnknown>
+  <DMMB.PresetLoadConfirmRestart>{0} advanced patch toggle(s) will change. A restart is required for them to take effect.</DMMB.PresetLoadConfirmRestart>
+  <DMMB.PresetOverwriteConfirm>A preset named '{0}' already exists. Overwrite it with your current settings?</DMMB.PresetOverwriteConfirm>
+  <DMMB.PresetDeleteConfirm>Delete the preset '{0}'? This cannot be undone.</DMMB.PresetDeleteConfirm>
+  <DMMB.PresetSaved>Saved preset '{0}'.</DMMB.PresetSaved>
+  <DMMB.PresetLoaded>Loaded preset '{0}'.</DMMB.PresetLoaded>
+  <DMMB.PresetLoadedSkipped>Loaded preset '{0}'. {1} button(s) that are not installed were skipped.</DMMB.PresetLoadedSkipped>
+  <DMMB.PresetCopiedToClipboard>Copied to clipboard.</DMMB.PresetCopiedToClipboard>
+  <DMMB.PresetRestartDialog>{0} advanced patch toggle(s) changed. Restart RimWorld for them to take effect.</DMMB.PresetRestartDialog>
+  <DMMB.PresetErrorTooLarge>This preset is too large to load.</DMMB.PresetErrorTooLarge>
+  <DMMB.PresetErrorNotPreset>This is not a Declutter UI preset.</DMMB.PresetErrorNotPreset>
+  <DMMB.PresetErrorNewerFormat>This preset was created by a newer version of Declutter UI. Update the mod to load it.</DMMB.PresetErrorNewerFormat>
+  <DMMB.PresetErrorUnreadable>This preset could not be read.</DMMB.PresetErrorUnreadable>
+  <DMMB.PresetErrorEmptyName>Enter a name for the preset.</DMMB.PresetErrorEmptyName>
+  <DMMB.PresetErrorInvalidName>The preset name contains characters that cannot be used in a file name.</DMMB.PresetErrorInvalidName>
+  <DMMB.PresetErrorReservedName>That name is reserved by the operating system. Choose another name.</DMMB.PresetErrorReservedName>
+  <DMMB.PresetErrorNameTooLong>Preset names can be at most {0} characters.</DMMB.PresetErrorNameTooLong>
+  <DMMB.PresetErrorIoFailed>The preset file could not be accessed.</DMMB.PresetErrorIoFailed>
+  <DMMB.PresetErrorNoClipboard>The clipboard is empty.</DMMB.PresetErrorNoClipboard>
+  <DMMB.PresetErrorNameExists>A preset named '{0}' already exists.</DMMB.PresetErrorNameExists>
 </LanguageData>

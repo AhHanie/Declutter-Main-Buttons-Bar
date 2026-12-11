@@ -27,6 +27,9 @@ namespace Declutter_Main_Buttons_Bar
             ModSettings.Init();
             settingsChanged |= ModSettings.ConsumeSettingsRewriteRequired();
             new Harmony("sk.dmmb").PatchAll();
+#if DEBUG
+            Presets.PresetDevTools.AuditCatalog();
+#endif
             settingsChanged |= ModSettings.DetectAndHideNewButtonsFromBarIfNeeded();
             settingsChanged |= ModSettings.EnsureCustomOrderCoverage();
             if (settingsChanged)

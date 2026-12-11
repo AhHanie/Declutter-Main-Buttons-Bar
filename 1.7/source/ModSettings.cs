@@ -9,7 +9,7 @@ using Verse;
 
 namespace Declutter_Main_Buttons_Bar
 {
-    public class ModSettings : Verse.ModSettings
+    public partial class ModSettings : Verse.ModSettings
     {
         public static List<MainButtonDef> hiddenFromBarDefs = new List<MainButtonDef>();
         public static HashSet<MainButtonDef> forceShowDefs = new HashSet<MainButtonDef>();
@@ -239,11 +239,8 @@ namespace Declutter_Main_Buttons_Bar
             Scribe_Values.Look(ref lastFernyPresetName, "lastFernyPresetName");
             Scribe_Values.Look(ref lastFernyPresetVersion, "lastFernyPresetVersion");
             Scribe_Values.Look(ref lastFernyPresetAppliedUtc, "lastFernyPresetAppliedUtc");
-            fixedButtonWidth = Mathf.Clamp(fixedButtonWidth, 50f, 200f);
-            gizmoDrawerScale = Mathf.Clamp(gizmoDrawerScale, 0.5f, 1.5f);
-            gizmoSpacingX = Mathf.Clamp(gizmoSpacingX, 0f, 20f);
-            gizmoSpacingY = Mathf.Clamp(gizmoSpacingY, -10f, 30f);
-            
+            ClampProfileValues();
+
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 bool anyDropped = mainButtonSettingsSchemaVersion < CurrentMainButtonSettingsSchemaVersion;
@@ -309,18 +306,33 @@ namespace Declutter_Main_Buttons_Bar
                     .Where(kvp => !string.IsNullOrEmpty(kvp.Key) && MainBarWidgetIds.IsKnown(kvp.Key))
                     .ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
 
-                if (useSearchablePlaySettingsMenu && revealPlaySettingsOnHover)
-                {
-                    revealPlaySettingsOnHover = false;
-                }
-
-                if (revealVanillaResourceReadoutOnHover && disableVanillaResourceReadout)
-                {
-                    disableVanillaResourceReadout = false;
-                }
+                NormalizeProfileExclusions();
 
                 mainButtonSettingsSchemaVersion = CurrentMainButtonSettingsSchemaVersion;
                 settingsRewriteRequired = anyDropped;
+            }
+        }
+
+        // Numeric clamps shared by Scribe loading/saving and preset apply.
+        private static void ClampProfileValues()
+        {
+            fixedButtonWidth = Mathf.Clamp(fixedButtonWidth, 50f, 200f);
+            gizmoDrawerScale = Mathf.Clamp(gizmoDrawerScale, 0.5f, 1.5f);
+            gizmoSpacingX = Mathf.Clamp(gizmoSpacingX, 0f, 20f);
+            gizmoSpacingY = Mathf.Clamp(gizmoSpacingY, -10f, 30f);
+        }
+
+        // Mutually exclusive toggles shared by Scribe loading and preset apply.
+        private static void NormalizeProfileExclusions()
+        {
+            if (useSearchablePlaySettingsMenu && revealPlaySettingsOnHover)
+            {
+                revealPlaySettingsOnHover = false;
+            }
+
+            if (revealVanillaResourceReadoutOnHover && disableVanillaResourceReadout)
+            {
+                disableVanillaResourceReadout = false;
             }
         }
 
@@ -944,6 +956,18 @@ namespace Declutter_Main_Buttons_Bar
 
         public static void ResetToDefaults()
         {
+            ResetProfileToDefaults();
+            knownMainButtonDefNames = MainButtonsCache.AllButtonsInOrder.Select(def => def.defName).ToList();
+            autoLoadFernyModConfigs = true;
+            lastFernyPresetName = null;
+            lastFernyPresetVersion = null;
+            lastFernyPresetAppliedUtc = null;
+        }
+
+        // Resets every player-facing setting (the part a preset captures) but leaves internal
+        // bookkeeping (knownMainButtonDefNames, Ferny state) untouched.
+        internal static void ResetProfileToDefaults()
+        {
             hiddenFromBarDefs.Clear();
             forceShowDefs.Clear();
             favoriteDefs.Clear();
@@ -998,19 +1022,16 @@ namespace Declutter_Main_Buttons_Bar
             enabledWidgetIdsCache.Clear();
             enabledWidgetCacheInitialized = false;
             enabledWidgetCacheFlags = -1;
-            knownMainButtonDefNames = MainButtonsCache.AllButtonsInOrder.Select(def => def.defName).ToList();
             gizmoDrawerOffsetX = 0f;
             gizmoDrawerOffsetY = 0f;
             gizmoDrawerScale = 1f;
             gizmoSpacingX = 5f;
             gizmoSpacingY = 14f;
             gizmoScaleMapOnly = false;
-            autoLoadFernyModConfigs = true;
-            lastFernyPresetName = null;
-            lastFernyPresetVersion = null;
-            lastFernyPresetAppliedUtc = null;
             RebuildCaches();
             EnsureCustomOrderCoverage();
+            MainButtonsRoot_DoButtons_Patch.ClearDropdownState();
+            MainButtonsRoot_DoButtons_Patch.InvalidateOrderedVisibleCache();
         }
 
         public static bool DetectAndHideNewButtonsFromBarIfNeeded()
